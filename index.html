@@ -10,6 +10,9 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+#research-find{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:18px;background:#102e42;border-radius:14px;margin:20px 0;color:white}#research-find input{flex:1 1 240px;min-width:0;padding:13px 15px;border-radius:8px;border:1px solid #a8ced2;background:white;color:#163544;font:inherit}#research-find button{cursor:pointer;font:inherit;padding:11px 16px;border:1px solid #a2d7cf;border-radius:8px;background:#20465b;color:#fff}#research-find output{font-size:.92rem}#publications-list>[data-unmatched]{display:none!important}.research-tag{border-radius:20px}.research-grid>*,#publications-list>*{border-inline-start:3px solid #377e86}#publications-list a{overflow-wrap:anywhere}#publications{scroll-margin-top:90px}@media print{#research-find{display:none}}
+</style>
 </head>
 <body>
     <!-- Navigation -->
@@ -325,5 +328,8 @@
 
     <script src="data.js"></script>
     <script src="script.js"></script>
+<script>
+(()=>{const list=document.getElementById('publications-list'),box=document.createElement('div');box.id='research-find';box.innerHTML='<input type="search" aria-label="Search publications" placeholder="Search by title, author, journal or year"><button type="button">Clear</button><output aria-live="polite"></output>';list.before(box);const q=box.querySelector('input');function filter(){const tokens=q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);let total=0,count=0;for(const item of list.children){item.removeAttribute('data-unmatched');if(getComputedStyle(item).display==='none')continue;total++;const text=item.textContent.toLowerCase();if(tokens.every(term=>text.includes(term)))count++;else item.setAttribute('data-unmatched','')}box.querySelector('output').textContent=count?count+' of '+total+' shown':'No matches. Try another term or category.'}q.oninput=filter;box.querySelector('button').onclick=()=>{q.value='';filter();q.focus()};new MutationObserver(filter).observe(list,{childList:true,subtree:true,attributes:true,attributeFilter:['class','style','hidden']});document.querySelectorAll('.filter-btn').forEach(b=>b.addEventListener('click',()=>requestAnimationFrame(filter)));window.addEventListener('load',filter);filter()})();
+</script>
 </body>
 </html>
